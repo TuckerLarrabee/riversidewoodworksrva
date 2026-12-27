@@ -4,7 +4,7 @@ The website for riversidewoodworksrva.com. It's a React + Vite site, hosted on G
 
 ## Editing the site
 
-The site's text, contact info and gallery list all live in `src/content.js`. Gallery photos go in `public/gallery/`.
+All of the site's text and the contact email live in `src/content.js`.
 
 ```bash
 npm install

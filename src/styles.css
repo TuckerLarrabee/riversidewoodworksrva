@@ -77,6 +77,18 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
   font-family: var(--display); font-weight: 500; letter-spacing: -0.02em;
   font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.35; margin-top: 1.5rem;
 }
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5rem; align-items: center; }
+.about__text { max-width: 640px; }
+.about__text h1, .page-text h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.about__text p, .page-text__lead { font-size: clamp(1.02rem, 1.5vw, 1.18rem); line-height: 1.75; color: #3d3a35; margin-top: 1.25rem; }
+.about__mark { color: var(--ink); opacity: .85; }
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about__mark { justify-self: start; }
+  .about__mark svg { width: 150px; height: 150px; }
+}
+
 @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Product grid (cards) */
@@ -116,8 +128,28 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
   position: absolute; top: .8rem; right: .8rem; z-index: 1; width: 38px; height: 38px;
   border: 0; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 1.5rem; line-height: 1; cursor: pointer;
 }
-.modal__main { aspect-ratio: 2 / 1; background: #ecebe8; overflow: hidden; }
+.modal__media { display: flex; flex-direction: column; justify-content: center; }
+.modal__main { position: relative; aspect-ratio: 16 / 10; background: #ecebe8; overflow: hidden; }
 .modal__main img { width: 100%; height: 100%; object-fit: cover; animation: fade .35s ease; }
+/* Photo arrows: bare, thin chevrons on each side of the photo */
+.photo-arrow {
+  position: absolute; top: 0; bottom: 0; z-index: 1; width: 56px; padding: 0;
+  display: grid; place-items: center; border: 0; background: none; cursor: pointer;
+  color: #fff; opacity: .75; transition: opacity .2s;
+}
+.photo-arrow.is-prev { left: 0; }
+.photo-arrow.is-next { right: 0; }
+.photo-arrow svg {
+  width: 12px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .45));
+  transition: transform .25s cubic-bezier(.2, .8, .3, 1);
+}
+.photo-arrow:hover { opacity: 1; }
+.photo-arrow.is-prev:hover svg { transform: translateX(-3px); }
+.photo-arrow.is-next:hover svg { transform: translateX(3px); }
+.photo-arrow:focus-visible { outline: none; opacity: 1; }
+.photo-arrow:focus-visible svg { filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
 .modal__thumbs { display: flex; gap: .5rem; padding: .6rem; }
 .modal__thumbs button {
   width: 64px; aspect-ratio: 1; padding: 0; border: 0; overflow: hidden; cursor: pointer; background: none;
@@ -126,10 +158,12 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .modal__thumbs button:hover { opacity: .85; }
 .modal__thumbs button.is-active { opacity: 1; outline-color: var(--ink); }
 .modal__thumbs img { width: 100%; height: 100%; object-fit: cover; }
-.modal__info { padding: 3rem 2.5rem; align-self: center; }
+.modal__thumbs button.is-cutout { background: #ecebe8; }
+.modal__thumbs button.is-cutout img { object-fit: contain; padding: 6px; }
+.modal__info { padding: 2rem 2.5rem; align-self: center; }
 .modal__info h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: .6rem; }
-.modal__price { font-size: 1.1rem; margin-bottom: 1rem; }
-.modal__desc { color: var(--muted); margin: 1rem 0 1.5rem; }
+.modal__price { font-size: 1.1rem; margin-bottom: .5rem; }
+.modal__desc { color: var(--muted); font-size: .94rem; line-height: 1.6; margin: .75rem 0 1.25rem; }
 .btn--buy { width: 100%; justify-content: center; padding: 1rem 1.4rem; border: 0; cursor: pointer; }
 .btn--buy:disabled { background: #d9d5cd; color: var(--muted); cursor: not-allowed; }
 .secure-note {
@@ -141,12 +175,12 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
   text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .2s, text-decoration-color .2s;
 }
 .text-link:hover { color: var(--accent); text-decoration-color: currentColor; }
-.modal__details { list-style: none; padding: 0; margin: 0 0 2rem; border-top: 1px solid var(--line); }
-.modal__details li { padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.modal__details { list-style: none; padding: 0; margin: 0 0 1.5rem; border-top: 1px solid var(--line); }
+.modal__details li { padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
 @keyframes modalIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Contact */
-.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 2.5rem; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 2rem; }
 .copy-btn {
   font: 500 .85rem var(--sans); color: var(--ink); background: transparent; cursor: pointer;
   border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; min-width: 92px;
@@ -158,7 +192,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .contact-social .social svg { width: 34px; height: 34px; }
 .email {
   display: inline-flex; align-items: center; gap: .8rem;
-  font-family: var(--display); font-size: clamp(1.1rem, 3vw, 1.7rem); letter-spacing: -0.02em;
+  font-family: var(--display); font-size: clamp(1.1rem, 1.9vw, 1.35rem); letter-spacing: -0.01em;
   color: var(--ink); text-decoration: none; word-break: break-all;
   border-bottom: 1px solid var(--line); padding-bottom: .4rem;
   transition: color .2s, border-color .2s;
@@ -173,7 +207,30 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .social { display: flex; gap: .7rem; }
 .social a, .social span { display: grid; place-items: center; transition: transform .2s, opacity .2s; }
 .social a:hover { transform: translateY(-2px); }
-.social .is-soon { cursor: default; }
+.social .is-soon { position: relative; cursor: default; outline: none; }
+/* "Coming soon" bubble that rises in on hover, keyboard focus, or tap */
+.social .is-soon::after, .social .is-soon::before {
+  position: absolute; left: 50%; pointer-events: none;
+  opacity: 0; transform: translate(-50%, 6px);
+  transition: opacity .2s ease, transform .25s cubic-bezier(.2, .8, .3, 1.3);
+}
+.social .is-soon::after {
+  content: attr(data-tip); bottom: calc(100% + 10px);
+  padding: .35rem .65rem; border-radius: 999px; white-space: nowrap;
+  background: var(--ink); color: var(--bg); font: 500 .72rem var(--sans); letter-spacing: .02em;
+}
+.social .is-soon::before {
+  content: ''; bottom: calc(100% + 5px); width: 8px; height: 8px;
+  background: var(--ink); transform: translate(-50%, 6px) rotate(45deg); border-radius: 1px;
+}
+.social .is-soon:hover::after, .social .is-soon:focus::after, .social .is-soon:active::after {
+  opacity: 1; transform: translate(-50%, 0);
+}
+.social .is-soon:hover::before, .social .is-soon:focus::before, .social .is-soon:active::before {
+  opacity: 1; transform: translate(-50%, 0) rotate(45deg);
+}
+.social .is-soon svg { transition: transform .25s ease; }
+.social .is-soon:hover svg { transform: rotate(-8deg) scale(1.05); }
 .footer .brand { color: var(--muted); font-size: .85rem; font-weight: 500; }
 
 @keyframes fade { from { opacity: .4; } to { opacity: 1; } }
@@ -182,6 +239,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1rem; }
   .modal__inner { grid-template-columns: 1fr; }
+  .modal__main { aspect-ratio: 3 / 2; }
   .modal__info { padding: 1.5rem 1.4rem 2rem; }
 }
 @media (max-width: 480px) {

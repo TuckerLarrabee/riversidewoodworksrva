@@ -13,8 +13,11 @@ export const social = {
   x: '', // e.g. 'https://x.com/yourhandle'
 }
 
-export const about =
-  'Riverside Woodworks is a small shop in Richmond, Virginia. Everything is shaped, sanded and finished by hand, one piece at a time, from wood chosen for how it looks and how it holds up to everyday use.'
+// Each string is its own paragraph.
+export const about = [
+  "Riverside Woodworks is a small shop in Richmond, Virginia. We make things that are meant to be used, and our goal is always to allow the natural beauty of the wood to show through. Every piece starts with picking a species that's right for the job. Our pan scraper, for example, is made from Osage orange, one of the hardest woods in North America, so the edge holds up to even the most stubborn stuck-on mess.",
+  "We love wood, and we hope you love what we make with it.",
+]
 
 // Add more products by adding objects to this list.
 // Images live in /public/shop/. `cutout` is a background-free image used on the
@@ -22,8 +25,7 @@ export const about =
 export const products = [
   {
     name: 'Osage Orange Pan Scraper',
-    subtitle: 'Osage orange · Handmade',
-    price: '$12.99', // e.g. '$18'. Shown on the site; the amount charged is set in Stripe.
+    price: '$13', // Whole dollars, e.g. '$18'. Display only: keep it matching the price in Stripe.
     // Stripe Payment Link for this product (Stripe Dashboard > Payment Links), e.g.
     // 'https://buy.stripe.com/xxxxxxxx'. Until it is set, the button shows "Coming soon".
     stripeLink: 'https://buy.stripe.com/eVq5kC9ie7fwcYldoOdQQ00',
@@ -33,11 +35,12 @@ export const products = [
       { text: 'Osage orange', href: 'https://moreleaf.org/tree-of-the-week-osage-orange/' },
       ' is one of the hardest, densest woods in North America, with almost twice the density of White Oak! Each corner of the pan scraper has a different radius profile, allowing it to get into the curves of many different pans.',
     ],
-    details: ['Osage orange', 'Food-safe oil and wax finish', 'Each one is handmade'],
+    details: ['Food-safe oil and wax finish preapplied', 'Handmade'],
     images: [
       { src: '/shop/scraper-cutout.webp', alt: 'Osage orange pan scraper', cutout: true },
       { src: '/shop/scraper-detail-1.jpg', alt: 'Osage orange pan scraper, side view showing the grain' },
-      { src: '/shop/scraper-group.jpg', alt: 'Five osage orange pan scrapers on a white table' },
+      { src: '/shop/scraper-group.jpg', alt: 'Five osage orange pan scrapers with the oil and wax used to finish them' },
+      { src: '/shop/osage-tree.jpg', alt: 'A large, gnarled Osage orange tree' },
     ],
   },
 ]

@@ -1,8 +1,8 @@
 // Tree of life, with the roots drawn as a river.
-export function TreeMark({ size = 30 }) {
+export function TreeMark({ size = 30, strokeWidth = 3 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor"
-      strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="32" cy="32" r="29" />
       <path d="M32 44V11" />
       <path d="M32 37c-6-2-13-6-17-13M32 37c6-2 13-6 17-13" />

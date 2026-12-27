@@ -29,6 +29,20 @@ export function ProductModal({ product, onClose }) {
     if (product) { setActive(0); d.showModal() } else if (d.open) d.close()
   }, [product])
 
+  const count = product ? product.images.length : 0
+  const step = (dir) => setActive((i) => (i + dir + count) % count)
+
+  // Left/right arrow keys move between photos while the detail view is open.
+  useEffect(() => {
+    if (!product || count < 2) return
+    const onKey = (e) => {
+      if (e.key === 'ArrowLeft') step(-1)
+      if (e.key === 'ArrowRight') step(1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [product, count])
+
 
   return (
     <dialog
@@ -43,12 +57,22 @@ export function ProductModal({ product, onClose }) {
           <div className="modal__media">
             <div className={`modal__main${product.images[active].cutout ? ' is-cutout' : ''}`}>
               <img key={active} src={product.images[active].src} alt={product.images[active].alt} />
+              {count > 1 && (
+                <>
+                  <button onClick={() => step(-1)} aria-label="Previous photo" className="photo-arrow is-prev">
+                    <svg viewBox="0 0 12 22" aria-hidden="true"><path d="M10.5 1.5L1.5 11l9 9.5" /></svg>
+                  </button>
+                  <button onClick={() => step(1)} aria-label="Next photo" className="photo-arrow is-next">
+                    <svg viewBox="0 0 12 22" aria-hidden="true"><path d="M1.5 1.5l9 9.5-9 9.5" /></svg>
+                  </button>
+                </>
+              )}
             </div>
             <div className="modal__thumbs">
               {product.images.map((img, i) => (
                 <button
                   key={img.src}
-                  className={i === active ? 'is-active' : ''}
+                  className={`${i === active ? 'is-active' : ''}${img.cutout ? ' is-cutout' : ''}`}
                   onClick={() => setActive(i)}
                   aria-label={`Show photo ${i + 1}`}
                 >

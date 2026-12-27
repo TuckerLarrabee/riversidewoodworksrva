@@ -31,7 +31,7 @@ function SocialLinks({ className = '' }) {
             {SocialIcons[key]}
           </a>
         ) : (
-          <span key={key} className="is-soon" title={`${label}: coming soon`} aria-label={`${label}, coming soon`}>
+          <span key={key} className="is-soon" data-tip="Coming soon" tabIndex={0} aria-label={`${label}, coming soon`}>
             {SocialIcons[key]}
           </span>
         )
@@ -59,9 +59,14 @@ function Shop({ onOpen }) {
 function About() {
   return (
     <section className="view">
-      <div className="container narrow">
-        <h1>About</h1>
-        <p className="statement">{about}</p>
+      <div className="container about">
+        <div className="about__text">
+          <h1>About</h1>
+          {about.map((para) => <p key={para}>{para}</p>)}
+        </div>
+        <div className="about__mark">
+          <TreeMark size={240} strokeWidth={1.4} />
+        </div>
       </div>
     </section>
   )
@@ -99,9 +104,9 @@ function Contact() {
 
   return (
     <section className="view">
-      <div className="container narrow">
+      <div className="container narrow page-text">
         <h1>Contact</h1>
-        <p className="statement">Questions, orders or custom work? Send an email.</p>
+        <p className="page-text__lead">Questions, orders or custom work? Send an email.</p>
         <div className="email-row">
           {/* mailto: opens the visitor's email app */}
           <a className="email" href={`mailto:${business.email}`}>{business.email} <Arrow /></a>
